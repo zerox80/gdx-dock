@@ -1,5 +1,5 @@
 /* GDX Dock — Ink, soft edges, a little mint. GNOME St CSS, not browser CSS. */
-.gdx-bar { background-color: rgba(23,27,35,0.94); border-top: 1px solid rgba(255,255,255,0.12); color: #eef2f6; font-family: Cantarell, sans-serif; }
+.gdx-bar { background-color: rgba(23,27,35,0.94); border-top: 1px solid rgba(255,255,255,0.12); color: #eef2f6; }
 .gdx-surface { background-color: transparent; border: none; box-shadow: none; }
 .gdx-left { padding: 7px; spacing: 4px; }
 .gdx-launcher-button { color: #a2edd1; border-radius: 13px; -minimum-hpadding: 12px; -natural-hpadding: 12px; background-color: rgba(145,232,199,0.09); }

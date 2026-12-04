@@ -2,6 +2,7 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
+import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -48,6 +49,23 @@ export async function run() {
         'system controls remain within the right screen edge');
     assert(Main.panel.statusArea.dateMenu.container.get_parent() === Main.panel._rightBox,
         'clock in bottom system group');
+    // Text drawn between two pixels is blurred; a missing font silently falls back.
+    const texts = root => [root, ...root.get_children().flatMap(child => texts(child))]
+        .filter(actor => actor.mapped && actor instanceof Clutter.Text);
+    const offPixel = root => texts(root).map(text => [text.text, ...text.get_transformed_position()])
+        .filter(([, x, y]) => x !== Math.round(x) || y !== Math.round(y));
+    // Read the font through the layout: ClutterText.get_font_description()
+    // crashed the test Shell with "free(): invalid pointer".
+    const family = (layout, description) => layout.get_context()
+        .load_font(description ?? layout.get_font_description()).describe().get_family();
+    const barTexts = texts(bar.actor);
+    const desktopFamily = family(barTexts[0].get_layout(),
+        Pango.FontDescription.from_string(St.Settings.get().font_name));
+    const barFamilies = [...new Set(barTexts.map(text => family(text.get_layout())))];
+    console.log(`[GDX Dock test] Fonts: ${JSON.stringify({desktop: desktopFamily, dock: barFamilies})}`);
+    assert(barTexts.length > 0 && barFamilies.every(name => name === desktopFamily),
+        'dock text uses the desktop font');
+    assert(offPixel(bar.actor).length === 0, `dock text sits on whole pixels ${JSON.stringify(offPixel(bar.actor))}`);
     assert(Main.panel.statusArea.quickSettings.menu._boxPointer._userArrowSide === St.Side.BOTTOM,
         'quick settings opens upwards');
     const area = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
@@ -118,6 +136,7 @@ export async function run() {
         translation: banner.translation_y, trayHeight: Main.messageTray.height,
         trayY: Main.messageTray.y, barY: bar.actor.y, mapped: banner.mapped})}`);
     await capture('notification');
+    assert(offPixel(banner).length === 0, `notification text sits on whole pixels ${JSON.stringify(offPixel(banner))}`);
     assert(bannerY > monitor.y + monitor.height / 2 && bannerY + banner.height <= bar.actor.y,
         'notification appears above dock in lower half of screen');
     notification.destroy();
@@ -171,6 +190,19 @@ export async function run() {
     assert(fixtureApp.get_windows().length === 2, 'middle click opens a second real application window');
     assert(fixtureButton.count.mapped && fixtureButton.count.text === '2', 'two windows show a visible number badge');
     await capture('running-apps');
+    // Two names of different length: centering one of them lands on a half pixel.
+    for (const hovered of [fixtureButton, appButton]) {
+        await input.moveTo(monitor.width / 2, monitor.height / 2);
+        const [x, y] = hovered.actor.get_transformed_position();
+        const [width, height] = hovered.actor.get_transformed_size();
+        await input.moveTo(x + width / 2, y + height / 2);
+        await Scripting.sleep(550);
+        const tooltip = bar.strip.tooltip.actor;
+        assert(tooltip.mapped && tooltip.text === hovered.entry.name &&
+            offPixel(tooltip).length === 0,
+        `tooltip text sits on whole pixels ${JSON.stringify(offPixel(tooltip))}`);
+    }
+    await input.moveTo(monitor.width / 2, monitor.height / 2);
     const twoWindows = fixtureApp.get_windows();
     const initialFocus = global.display.focus_window;
     await input.click(fixtureButton.actor);

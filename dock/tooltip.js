@@ -21,9 +21,10 @@ export class Tooltip {
             const [, width] = this.actor.get_preferred_width(-1);
             const [, height] = this.actor.get_preferred_height(width);
             const monitor = Main.layoutManager.findMonitorForActor(source);
-            this.actor.set_position(Math.max(monitor.x + 8,
-                Math.min(x + (source.width - width) / 2, monitor.x + monitor.width - width - 8)),
-            y - height - 10);
+            // Whole pixels: centering often lands on a half pixel and blurs the text.
+            this.actor.set_position(Math.round(Math.max(monitor.x + 8,
+                Math.min(x + (source.width - width) / 2, monitor.x + monitor.width - width - 8))),
+            Math.round(y - height - 10));
             this.actor.opacity = 0;
             this.actor.ease({opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
         });
