@@ -149,7 +149,7 @@ export class Launcher {
             return;
         const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
         const textScale = this.settings.get_int('text-scale') / 100;
-        const width = Math.max(220, Math.min(440 * textScale, monitor.width / scale - 40));
+        const width = Math.round(Math.max(220, Math.min(440 * textScale, monitor.width / scale - 40)));
         this.content.set_style(`width: ${width}px;`);
         const height = Math.max(80, Math.min(320,
             monitor.height / scale - this.settings.get_int('icon-size') - 400));
@@ -159,7 +159,7 @@ export class Launcher {
         const availableHeight = Math.max(80, (buttonY - monitor.y - 24) / scale);
         const [, preferredHeight] = this.button.menu.actor.get_preferred_height(-1);
         const overflow = Math.max(0, preferredHeight / scale - availableHeight);
-        this.scroll.set_style(`height: ${Math.max(40, height - overflow)}px;`);
+        this.scroll.set_style(`height: ${Math.max(40, Math.floor(height - overflow))}px;`);
     }
 
     toggle() {

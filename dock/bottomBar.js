@@ -90,17 +90,19 @@ export class BottomBar {
             return;
         const geometry = barGeometry(monitor, this.settings.get_int('icon-size'), this.scale);
         this.actor.set_width(geometry.width);
-        const [, left] = this.left.get_preferred_width(-1);
-        const [, right] = this.right.get_preferred_width(-1);
-        const [, natural] = this.strip.box.get_preferred_width(-1);
-        const width = stripWidth(geometry.width, left, right, natural + 20 * this.scale, this.scale);
+        // Text and icons placed between two pixels are drawn blurred, so every
+        // measured size is rounded up to whole pixels before it positions anything.
+        const [left, right, natural] = [this.left, this.right, this.strip.box]
+            .map(actor => Math.ceil(actor.get_preferred_width(-1)[1]));
+        const width = Math.round(stripWidth(geometry.width, left, right,
+            natural + 20 * this.scale, this.scale));
         this.strip.actor.width = width;
-        const [, leftHeight] = this.left.get_preferred_height(left);
-        const [, rightHeight] = this.right.get_preferred_height(right);
-        const [, centerHeight] = this.strip.actor.get_preferred_height(width);
+        const leftHeight = Math.ceil(this.left.get_preferred_height(left)[1]);
+        const rightHeight = Math.ceil(this.right.get_preferred_height(right)[1]);
+        const centerHeight = Math.ceil(this.strip.actor.get_preferred_height(width)[1]);
         // Enlarged text and system controls must remain inside the reserved bar.
         geometry.height = Math.max(geometry.height,
-            Math.ceil(Math.max(leftHeight, rightHeight, centerHeight) + 8 * this.scale));
+            Math.max(leftHeight, rightHeight, centerHeight) + 8 * this.scale);
         geometry.y = monitor.y + monitor.height - geometry.height;
         this.actor.set_position(geometry.x, geometry.y);
         this.actor.set_size(geometry.width, geometry.height);

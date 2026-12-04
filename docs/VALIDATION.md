@@ -6,6 +6,8 @@ Earlier validation used GNOME Shell/Mutter **50.4** on Wayland. The launcher foc
 
 Before the correction, GNOME 51.1 failed the first immediate-typing check after Super because search lost focus while the menu was opening. Regression checks now cover immediate typing, focus after the opening animation, opening by mouse, switching from the overview, and preserving navigation when an already open menu is opened again. Menu sizing also runs after opening so enlarged text stays within the monitor.
 
+The text rendering correction was validated on GNOME Shell/Mutter **50.6** on Wayland. Before it, the dock asked for Cantarell, which GNOME stopped using as its interface font in GNOME 48. On a system without it, fontconfig answered `Cantarell, sans-serif` with an unrelated font (Liberation Sans) instead of the desktop's Adwaita Sans. Tooltips were also centered onto half pixels, which blurs their text. The Shell suite now checks that every dock text uses the desktop font and that dock, tooltip and notification text sit on whole pixels. GNOME 51 has not been rerun for this correction.
+
 ## Functional checks
 
 - Twelve unit tests cover search normalization, accented characters, German sharp S, metadata search, ranking, empty queries, favorites deduplication, monitor geometry, scaling, bounded dock width reverse-order resource cleanup, reordered translation placeholders and non-Latin search text.

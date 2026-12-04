@@ -28,7 +28,8 @@ export class Notifications {
         const position = () => {
             banner.x_align = Clutter.ActorAlign.END;
             banner.margin_right = 12 * this.bar.scale;
-            banner.translation_y = Math.max(0, tray.height - banner.height - this.bar.actor.height - 10 * this.bar.scale);
+            banner.translation_y = Math.max(0, Math.round(tray.height - banner.height -
+                this.bar.actor.height - 10 * this.bar.scale));
         };
         this._scope.connect(banner, 'notify::allocation', position);
         this._scope.connect(tray, 'notify::allocation', position);
