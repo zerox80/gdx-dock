@@ -1,5 +1,5 @@
 # GDX Dock translations.
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 # Initial translations; native-speaker review is welcome.
 msgid ""
 msgstr ""

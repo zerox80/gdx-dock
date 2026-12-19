@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Reject personal filesystem paths and emoji in publishable project files."""
 from pathlib import Path
 import re
