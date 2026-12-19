@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Check complete catalogs and cross-check Python gettext against real GJS/GTK."""
 import gettext
 import json

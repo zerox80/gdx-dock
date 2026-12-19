@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 
 // Gettext translators may reorder arguments with %1$s and %2$d.
 // Our messages use only strings, integer counts and escaped percent signs.

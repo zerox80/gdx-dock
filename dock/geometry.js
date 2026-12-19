@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 export function barGeometry(monitor, iconSize, scale = 1) {
     const height = Math.round((iconSize + 38) * scale);
     return {x: monitor.x, y: monitor.y + monitor.height - height,
