@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 import {_} from '../core/i18n.js';
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 import Gettext from 'gettext';
 import GLib from 'gi://GLib';
 import {_, format} from '../core/i18n.js';

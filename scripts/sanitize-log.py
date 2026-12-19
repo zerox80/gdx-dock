@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 """Keep machine-specific directory names out of saved test logs."""
 from pathlib import Path
 import sys
