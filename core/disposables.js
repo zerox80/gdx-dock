@@ -7,13 +7,11 @@ export class Disposables {
 
     add(callback) {
         this._callbacks.push(callback);
-        return callback;
     }
 
     connect(object, signal, callback) {
         const id = object.connect(signal, callback);
         this.add(() => object.disconnect(id));
-        return id;
     }
 
     own(object) {

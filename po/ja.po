@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GDX Dock 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zerox80/gdx-dock/issues\n"
-"POT-Creation-Date: 2026-12-20 17:53+0100\n"
+"POT-Creation-Date: 2026-12-20 18:21+0100\n"
 "PO-Revision-Date: 2026-09-08 00:00+0000\n"
 "Last-Translator: GDX Dock contributors\n"
 "Language-Team: ja\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Translators: Accessible name of an app in the dock: its name and number of open windows.
-#: dock/appButton.js:130
+#: dock/appButton.js:125
 #, javascript-format
 msgid "%s — windows: %d"
 msgstr "%s — ウィンドウ数: %d"
@@ -28,11 +28,11 @@ msgstr "開く"
 msgid "New window"
 msgstr "新しいウィンドウ"
 
-#: dock/appMenu.js:48 search/launcher.js:231
+#: dock/appMenu.js:48 search/launcher.js:227
 msgid "Unpin from dock"
 msgstr "ドックから固定を解除"
 
-#: dock/appMenu.js:48 search/launcher.js:231
+#: dock/appMenu.js:48 search/launcher.js:227
 msgid "Pin to dock"
 msgstr "ドックに固定"
 
@@ -48,7 +48,7 @@ msgstr "左に移動"
 msgid "Close all windows"
 msgstr "すべてのウィンドウを閉じる"
 
-#: dock/appStrip.js:98
+#: dock/appStrip.js:99
 msgid "Your apps · pin them from search"
 msgstr "アプリ · 検索からドックに固定"
 
@@ -57,39 +57,39 @@ msgstr "アプリ · 検索からドックに固定"
 msgid "Workspace %d"
 msgstr "ワークスペース %d"
 
-#: search/launcher.js:34
+#: search/launcher.js:35
 msgid "Search apps"
 msgstr "アプリを検索"
 
-#: search/launcher.js:40
+#: search/launcher.js:41
 msgid "Apps"
 msgstr "アプリ"
 
-#: search/launcher.js:67
+#: search/launcher.js:68
 msgid "A great start."
 msgstr "快適なスタート。"
 
-#: search/launcher.js:68
+#: search/launcher.js:69
 msgid "Your apps. One place."
 msgstr "アプリをひとつの場所に。"
 
-#: search/launcher.js:71
+#: search/launcher.js:72
 msgid "GDX Dock settings"
 msgstr "GDX Dock の設定"
 
-#: search/launcher.js:81
+#: search/launcher.js:82
 msgid "Search for an app…"
 msgstr "アプリを検索…"
 
-#: search/launcher.js:88
+#: search/launcher.js:89
 msgid "All apps"
 msgstr "すべてのアプリ"
 
-#: search/launcher.js:88
+#: search/launcher.js:89
 msgid "Pinned"
 msgstr "固定済み"
 
-#: search/launcher.js:88 search/launcher.js:222
+#: search/launcher.js:89 search/launcher.js:218
 msgid "Running"
 msgstr "実行中"
 
@@ -101,43 +101,43 @@ msgstr "上/下: 選択; Enter: 開く"
 msgid "Super · App search"
 msgstr "Super · アプリ検索"
 
-#: search/launcher.js:205
+#: search/launcher.js:201
 #, javascript-format
 msgid "Results: %d"
 msgstr "検索結果: %d"
 
-#: search/launcher.js:205
+#: search/launcher.js:201
 #, javascript-format
 msgid "Apps: %d"
 msgstr "アプリ数: %d"
 
-#: search/launcher.js:222
+#: search/launcher.js:218
 msgid "Application"
 msgstr "アプリケーション"
 
 #. Translators: Accessible name of the star in a search result, such as "Files: Pin to dock".
-#: search/launcher.js:233
+#: search/launcher.js:229
 #, javascript-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: search/launcher.js:248
+#: search/launcher.js:244
 msgid "No matching apps."
 msgstr "一致するアプリがありません。"
 
-#: search/launcher.js:248
+#: search/launcher.js:244
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
 
-#: search/launcher.js:251
+#: search/launcher.js:247
 msgid "Try another name or search term."
 msgstr "別の名前や検索語を試してください。"
 
-#: search/launcher.js:251
+#: search/launcher.js:247
 msgid "Use the star to pin apps to your dock."
 msgstr "星を使ってアプリをドックに固定できます。"
 
-#: search/launcher.js:256
+#: search/launcher.js:252
 msgid "Search to find more apps."
 msgstr "検索してさらにアプリを見つけましょう。"
 

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 import {_} from '../core/i18n.js';
-import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {setAccent} from '../core/accent.js';
+import {isRtl} from '../core/actors.js';
 import {appWindows, activateApp} from '../services/windows.js';
 
 export class AppMenu {
@@ -49,7 +49,7 @@ export class AppMenu {
                 () => this.catalog.togglePinned(id));
             if (pinned) {
                 const index = this.catalog.pinned.findIndex(entry => entry.id === id);
-                const rtl = this.menu.actor.get_text_direction() === Clutter.TextDirection.RTL;
+                const rtl = isRtl(this.menu.actor);
                 if (index > 0)
                     this.menu.addAction(rtl ? _('Move right') : _('Move left'), () =>
                         this.catalog.favorites.moveFavoriteToPos(id, index - 1));

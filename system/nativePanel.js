@@ -60,12 +60,12 @@ export class NativePanel {
         // Avoid a second dock inside the overview; the bottom bar remains usable.
         const dash = Main.overview.dash;
         if (dash) {
-            const original = {visible: dash.visible, height: dash.height};
+            const dashVisible = dash.visible;
             dash.hide();
             dash.set_height(0);
             this._scope.add(() => {
                 dash.set_height(-1);
-                dash.visible = original.visible;
+                dash.visible = dashVisible;
             });
         }
     }

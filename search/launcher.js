@@ -8,6 +8,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as ShellEntry from 'resource:///org/gnome/shell/ui/shellEntry.js';
+import {setPseudoClass} from '../core/actors.js';
 import {Disposables} from '../core/disposables.js';
 import {scaleFactor} from '../core/scale.js';
 import {Scheduler} from '../core/scheduler.js';
@@ -97,9 +98,8 @@ export class Launcher {
         this.content.add_child(tabs);
         this.resultLabel = new St.Label({style_class: 'gdx-result-label'});
         this.content.add_child(this.resultLabel);
-        this.scroll = new St.ScrollView({style_class: 'gdx-results-scroll',
-            hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC,
-            overlay_scrollbars: true, x_expand: true});
+        this.scroll = new St.ScrollView({hscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.AUTOMATIC, overlay_scrollbars: true, x_expand: true});
         this.results = new St.BoxLayout({style_class: 'gdx-results',
             orientation: Clutter.Orientation.VERTICAL, x_expand: true});
         this.scroll.set_child(this.results);
@@ -196,12 +196,8 @@ export class Launcher {
             entries = entries.filter(entry => running.has(entry.id));
         else if (!query)
             entries.sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)));
-        for (const [id, button] of this._tabs) {
-            if (id === this._filter)
-                button.add_style_pseudo_class('checked');
-            else
-                button.remove_style_pseudo_class('checked');
-        }
+        for (const [id, button] of this._tabs)
+            setPseudoClass(button, 'checked', id === this._filter);
         this.resultLabel.text = format(query ? _('Results: %d') : _('Apps: %d'), entries.length);
         this.results.destroy_all_children();
         this._rows = [];
@@ -262,12 +258,8 @@ export class Launcher {
         if (!this._rows.length)
             return;
         this._selected = (index + this._rows.length) % this._rows.length;
-        this._rows.forEach((row, rowIndex) => {
-            if (rowIndex === this._selected)
-                row.add_style_pseudo_class('selected');
-            else
-                row.remove_style_pseudo_class('selected');
-        });
+        this._rows.forEach((row, rowIndex) =>
+            setPseudoClass(row, 'selected', rowIndex === this._selected));
         if (scroll) {
             const row = this._rows[this._selected];
             const adjustment = this.scroll.vadjustment;

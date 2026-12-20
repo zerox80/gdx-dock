@@ -1,7 +1,15 @@
 // SPDX-License-Identifier: MIT
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {barGeometry, stripWidth} from '../../dock/geometry.js';
+import {barGeometry, clamp, scrollLimit, stripWidth} from '../../dock/geometry.js';
+
+test('scrolling stays inside what the adjustment can show', () => {
+    assert.equal(scrollLimit({upper: 900, page_size: 300}), 600);
+    assert.equal(scrollLimit({upper: 200, page_size: 300}), 0);
+    assert.equal(clamp(-56, 0, 600), 0);
+    assert.equal(clamp(250, 0, 600), 250);
+    assert.equal(clamp(656, 0, 600), 600);
+});
 
 test('bar always touches the monitor bottom, including monitors with offsets', () => {
     for (const monitor of [

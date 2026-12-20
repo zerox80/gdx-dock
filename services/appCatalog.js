@@ -73,6 +73,12 @@ export class AppCatalog {
         return dockEntries(this.pinned, running);
     }
 
+    // Running apps without a pin, in the order the dock shows them.
+    get unpinnedIds() {
+        return this.dock.filter(entry => !this.favorites.isFavorite(entry.id))
+            .map(entry => entry.id);
+    }
+
     togglePinned(id) {
         if (this.favorites.isFavorite(id))
             this.favorites.removeFavorite(id);
@@ -81,8 +87,7 @@ export class AppCatalog {
     }
 
     moveRunningApp(id, position) {
-        const ids = this.dock.filter(entry => !this.favorites.isFavorite(entry.id))
-            .map(entry => entry.id);
+        const ids = this.unpinnedIds;
         const index = ids.indexOf(id);
         if (index < 0 || index === position)
             return;

@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
-import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {setAccent} from '../core/accent.js';
+import {isRtl} from '../core/actors.js';
 import {scaleFactor} from '../core/scale.js';
 import {Scheduler} from '../core/scheduler.js';
+import {clamp, scrollLimit} from './geometry.js';
 
 export class AppDrag {
     constructor(strip) {
@@ -62,7 +63,7 @@ export class AppDrag {
             return DND.DragMotionResult.NO_DROP;
         }
 
-        const rtl = box.get_text_direction() === Clutter.TextDirection.RTL;
+        const rtl = isRtl(box);
         const scale = scaleFactor();
         const id = this.source.entry.id;
         const favorites = catalog.favorites;
@@ -110,9 +111,8 @@ export class AppDrag {
 
         const direction = x < left + 24 * scale ? -1 : x > left + width - 24 * scale ? 1 : 0;
         const adjustment = actor.hadjustment;
-        const maximum = Math.max(0, adjustment.upper - adjustment.page_size);
-        const next = Math.max(0, Math.min(maximum,
-            adjustment.value + direction * (rtl ? -1 : 1) * 14 * scale));
+        const next = clamp(adjustment.value + direction * (rtl ? -1 : 1) * 14 * scale,
+            0, scrollLimit(adjustment));
         this._scheduler.cancel('scroll');
         if (direction && next !== adjustment.value) {
             this._scheduler.schedule('scroll', 40, () => {
@@ -139,8 +139,7 @@ export class AppDrag {
             return false;
         const {pinned, before, after} = this._target;
         const favorites = catalog.favorites;
-        const ids = (pinned ? favorites.getFavorites().map(app => app.get_id())
-            : catalog.dock.filter(entry => !favorites.isFavorite(entry.id)).map(entry => entry.id))
+        const ids = (pinned ? favorites.getFavorites().map(app => app.get_id()) : catalog.unpinnedIds)
             .filter(other => other !== id);
         // Resolve against the latest catalog in case an app closed during the drag.
         const position = ids.includes(after) ? ids.indexOf(after)

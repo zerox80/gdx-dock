@@ -21,8 +21,7 @@ export class BottomBar {
         this.left = new St.BoxLayout({style_class: 'gdx-left gdx-surface',
             y_align: Clutter.ActorAlign.CENTER});
         this.center = new St.Bin({x_expand: true, y_align: Clutter.ActorAlign.CENTER});
-        this.right = new St.BoxLayout({style_class: 'gdx-right',
-            y_align: Clutter.ActorAlign.CENTER});
+        this.right = new St.BoxLayout({y_align: Clutter.ActorAlign.CENTER});
         this.actor.add_child(this.left);
         this.actor.add_child(this.center);
         this.actor.add_child(this.right);

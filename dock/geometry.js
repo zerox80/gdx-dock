@@ -1,4 +1,13 @@
 // SPDX-License-Identifier: MIT
+export function clamp(value, lower, upper) {
+    return Math.max(lower, Math.min(value, upper));
+}
+
+// The furthest a scroll adjustment can move; zero while everything fits.
+export function scrollLimit(adjustment) {
+    return Math.max(0, adjustment.upper - adjustment.page_size);
+}
+
 export function barGeometry(monitor, iconSize, scale = 1, contentHeight = 0) {
     // Enlarged text and system controls must remain inside the reserved bar.
     const height = Math.max(Math.round((iconSize + 38) * scale), contentHeight + 8 * scale);

@@ -2,9 +2,11 @@
 import {_} from '../core/i18n.js';
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
+import {isRtl} from '../core/actors.js';
 import {Disposables} from '../core/disposables.js';
 import {AppButton} from './appButton.js';
 import {AppDrag} from './appDrag.js';
+import {clamp, scrollLimit} from './geometry.js';
 import {Tooltip} from './tooltip.js';
 
 export class AppStrip {
@@ -32,8 +34,7 @@ export class AppStrip {
             const delta = direction === Clutter.ScrollDirection.SMOOTH
                 ? event.get_scroll_delta()[1] * 40
                 : (direction === Clutter.ScrollDirection.UP ? -56 : 56);
-            adjustment.value = Math.max(0, Math.min(adjustment.value + delta,
-                adjustment.upper - adjustment.page_size));
+            adjustment.value = clamp(adjustment.value + delta, 0, scrollLimit(adjustment));
             return Clutter.EVENT_STOP;
         });
         this.render();
@@ -77,15 +78,15 @@ export class AppStrip {
                     const adjustment = this.actor.hadjustment;
                     const start = button.actor.x;
                     const end = start + button.actor.width;
-                    const rtl = this.box.get_text_direction() === Clutter.TextDirection.RTL;
-                    const maximum = Math.max(0, adjustment.upper - adjustment.page_size);
+                    const rtl = isRtl(this.box);
+                    const maximum = scrollLimit(adjustment);
                     // StViewport measures its adjustment from the right in RTL.
                     let offset = rtl ? maximum - adjustment.value : adjustment.value;
                     if (start < offset)
                         offset = start;
                     else if (end > offset + adjustment.page_size)
                         offset = end - adjustment.page_size;
-                    offset = Math.max(0, Math.min(offset, maximum));
+                    offset = clamp(offset, 0, maximum);
                     adjustment.value = rtl ? maximum - offset : offset;
                 });
             } else {

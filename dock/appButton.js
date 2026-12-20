@@ -3,6 +3,7 @@ import {_, format} from '../core/i18n.js';
 import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
+import {setStyleClass} from '../core/actors.js';
 import {Disposables} from '../core/disposables.js';
 import {AppMenu} from './appMenu.js';
 import {activateApp, appWindows, cycleWindows} from '../services/windows.js';
@@ -117,15 +118,9 @@ export class AppButton {
         this.runningBar.visible = windows.length > 0;
         this.count.text = String(windows.length);
         this.count.visible = windows.length > 1;
-        if (windows.length)
-            this.actor.add_style_class_name('running');
-        else
-            this.actor.remove_style_class_name('running');
-        const focused = this.entry.app.get_windows().includes(global.display.focus_window);
-        if (focused)
-            this.actor.add_style_class_name('focused');
-        else
-            this.actor.remove_style_class_name('focused');
+        setStyleClass(this.actor, 'running', windows.length > 0);
+        setStyleClass(this.actor, 'focused',
+            this.entry.app.get_windows().includes(global.display.focus_window));
         // Translators: Accessible name of an app in the dock: its name and number of open windows.
         const label = format(_('%s — windows: %d'), this.entry.name, windows.length);
         this.actor.accessible_name = windows.length ? label : this.entry.name;
