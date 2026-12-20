@@ -13,11 +13,11 @@ export class Keybindings {
     }
 
     enable() {
-        // GNOME 50 connects its overview to the overlay-key signal. Blocking
+        // GNOME Shell connects its overview to the overlay-key signal. Blocking
         // that handler preserves Mutter's modifier/chord detection for Super.
         const original = GObject.signal_handler_find(global.display, {signalId: 'overlay-key'});
         if (!original)
-            throw new Error('GNOMEs Windows-Tastenbelegung konnte nicht gefunden werden.');
+            throw new Error('Could not find the GNOME Shell Super key handler');
         GObject.signal_handler_block(global.display, original);
         this._scope.add(() => {
             if (GObject.signal_handler_is_connected(global.display, original))
