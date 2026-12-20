@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GDX Dock 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zerox80/gdx-dock/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:53+0100\n"
 "PO-Revision-Date: 2026-09-08 00:00+0000\n"
 "Last-Translator: GDX Dock contributors\n"
 "Language-Team: tr\n"
@@ -14,36 +14,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: dock/appButton.js:129
+#. Translators: Accessible name of an app in the dock: its name and number of open windows.
+#: dock/appButton.js:130
 #, javascript-format
 msgid "%s — windows: %d"
 msgstr "%s — pencereler: %d"
 
-#: dock/appMenu.js:34
+#: dock/appMenu.js:37
 msgid "Open"
 msgstr "Aç"
 
-#: dock/appMenu.js:36
+#: dock/appMenu.js:39
 msgid "New window"
 msgstr "Yeni pencere"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Unpin from dock"
 msgstr "Dock’tan kaldır"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Pin to dock"
 msgstr "Dock’a sabitle"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move right"
 msgstr "Sağa taşı"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move left"
 msgstr "Sola taşı"
 
-#: dock/appMenu.js:64
+#: dock/appMenu.js:63
 msgid "Close all windows"
 msgstr "Tüm pencereleri kapat"
 
@@ -56,218 +57,219 @@ msgstr "Uygulamalarınız · aramadan sabitleyin"
 msgid "Workspace %d"
 msgstr "Çalışma alanı %d"
 
-#: search/launcher.js:30
+#: search/launcher.js:34
 msgid "Search apps"
 msgstr "Uygulama ara"
 
-#: search/launcher.js:36
+#: search/launcher.js:40
 msgid "Apps"
 msgstr "Uygulamalar"
 
-#: search/launcher.js:63
+#: search/launcher.js:67
 msgid "A great start."
 msgstr "Harika bir başlangıç."
 
-#: search/launcher.js:64
+#: search/launcher.js:68
 msgid "Your apps. One place."
 msgstr "Uygulamalarınız. Tek bir yerde."
 
-#: search/launcher.js:67
+#: search/launcher.js:71
 msgid "GDX Dock settings"
 msgstr "GDX Dock ayarları"
 
-#: search/launcher.js:77
+#: search/launcher.js:81
 msgid "Search for an app…"
 msgstr "Bir uygulama ara…"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "All apps"
 msgstr "Tüm uygulamalar"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "Pinned"
 msgstr "Sabitlenenler"
 
-#: search/launcher.js:84 search/launcher.js:214
+#: search/launcher.js:88 search/launcher.js:222
 msgid "Running"
 msgstr "Çalışanlar"
 
-#: search/launcher.js:105
+#: search/launcher.js:109
 msgid "Up/Down: Select; Enter: Open"
 msgstr "Yukarı/Aşağı: seç; Enter: aç"
 
-#: search/launcher.js:106
-msgid "Super · App menu"
-msgstr "Super · Uygulama menüsü"
+#: search/launcher.js:110
+msgid "Super · App search"
+msgstr "Super · Uygulama araması"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Results: %d"
 msgstr "Sonuçlar: %d"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Apps: %d"
 msgstr "Uygulamalar: %d"
 
-#: search/launcher.js:214
+#: search/launcher.js:222
 msgid "Application"
 msgstr "Uygulama"
 
-#: search/launcher.js:224
+#. Translators: Accessible name of the star in a search result, such as "Files: Pin to dock".
+#: search/launcher.js:233
 #, javascript-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "No matching apps."
 msgstr "Eşleşen uygulama yok."
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Try another name or search term."
 msgstr "Başka bir ad veya arama terimi deneyin."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Use the star to pin apps to your dock."
 msgstr "Uygulamaları dock’a sabitlemek için yıldızı kullanın."
 
-#: search/launcher.js:249
+#: search/launcher.js:256
 msgid "Search to find more apps."
 msgstr "Daha fazla uygulama bulmak için arayın."
 
-#: preferences/page.js:9
+#: preferences/page.js:32
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: preferences/page.js:10
+#: preferences/page.js:33
 msgid "Changes apply immediately."
 msgstr "Değişiklikler hemen uygulanır."
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Icon size"
 msgstr "Simge boyutu"
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Small to large"
 msgstr "Küçükten büyüğe"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Text size"
 msgstr "Metin boyutu"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Percent of the default size"
 msgstr "Varsayılan boyutun yüzdesi"
 
-#: preferences/page.js:19
+#: preferences/page.js:36
 msgid "System icon size"
 msgstr "Sistem simgesi boyutu"
 
-#: preferences/page.js:20
+#: preferences/page.js:37
 msgid "Wi-Fi, sound, battery and other status icons"
 msgstr "Wi-Fi, ses, pil ve diğer durum simgeleri"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Opacity"
 msgstr "Opaklık"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Percent"
 msgstr "Yüzde"
 
-#: preferences/page.js:29
-msgid "Accent color"
-msgstr "Vurgu rengi"
-
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Mint"
 msgstr "Nane"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Lilac"
 msgstr "Leylak"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Blue"
 msgstr "Mavi"
 
-#: preferences/page.js:43
+#: preferences/page.js:40
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+#: preferences/page.js:51
 msgid "Behavior"
 msgstr "Davranış"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Show workspaces"
 msgstr "Çalışma alanlarını göster"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Switch workspaces beside the launcher"
 msgstr "Başlatıcının yanından çalışma alanlarını değiştir"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Always visible"
 msgstr "Her zaman görünür"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Show the dock over fullscreen windows"
 msgstr "Dock’u tam ekran pencerelerin üzerinde göster"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "Click to minimize"
 msgstr "Küçültmek için tıkla"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "When a single window is already focused"
 msgstr "Tek bir pencere zaten odaklanmışken"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Animations"
 msgstr "Animasyonlar"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Raise app icons on hover"
 msgstr "Üzerine gelindiğinde uygulama simgelerini yükselt"
 
-#: preferences/page.js:55
+#: preferences/page.js:63
 msgid "Keyboard and mouse"
 msgstr "Klavye ve fare"
 
-#: preferences/page.js:56
+#: preferences/page.js:64
 msgid ""
 "Right-click: app menu. Middle-click: new window. Scroll: switch windows."
 msgstr ""
 "Sağ tık: uygulama menüsü. Orta tık: yeni pencere. Kaydırma: pencere değiştir."
 
-#: preferences/page.js:57
-msgid "Super key: app menu"
-msgstr "Super tuşu: uygulama menüsü"
+#: preferences/page.js:65
+msgid "Super key: app search"
+msgstr "Super tuşu: uygulama araması"
 
-#: preferences/page.js:58
+#: preferences/page.js:66
 msgid ""
 "Press Super to toggle search. Super + W opens the GNOME overview by default."
 msgstr ""
 "Super aramayı açar veya kapatır. Super + W varsayılan olarak GNOME genel "
 "görünümünü açar."
 
-#: preferences/page.js:60
+#: preferences/page.js:68
 msgid "Additional search shortcut"
 msgstr "Ek arama kısayolu"
 
-#: preferences/page.js:61
+#: preferences/page.js:69
 msgid "Overview shortcut"
 msgstr "Genel görünüm kısayolu"
 
-#: preferences/page.js:77
-msgid "Custom shortcuts"
-msgstr "Özel kısayollar"
-
-#: preferences/page.js:78
+#: preferences/page.js:93
 msgid ""
 "Example: &lt;Super&gt;w. Leave blank to disable the shortcut. Super alone "
-"always opens the app menu."
+"always opens app search."
 msgstr ""
 "Örnek: &lt;Super&gt;w. Kısayolu kapatmak için boş bırakın. Super tek başına "
-"her zaman uygulama menüsünü açar."
+"her zaman uygulama aramasını açar."
+
+#: preferences/page.js:94
+msgid "Custom shortcuts"
+msgstr "Özel kısayollar"

@@ -4,12 +4,14 @@ import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {setAccent} from '../core/accent.js';
 import {appWindows, activateApp} from '../services/windows.js';
 
 export class AppMenu {
-    constructor(button, entry, catalog) {
+    constructor(button, entry, catalog, settings) {
         this.entry = entry;
         this.catalog = catalog;
+        this._settings = settings;
         this.menu = new PopupMenu.PopupMenu(button, 0.5, St.Side.BOTTOM);
         this.menu.actor.add_style_class_name('gdx-popup');
         Main.uiGroup.add_child(this.menu.actor);
@@ -20,6 +22,7 @@ export class AppMenu {
 
     open() {
         this.menu.removeAll();
+        setAccent(this.menu.actor, this._settings.get_string('accent'));
         const {app, id, name} = this.entry;
         const title = new PopupMenu.PopupMenuItem(name, {reactive: false, can_focus: false});
         title.add_style_class_name('gdx-menu-title');
@@ -42,12 +45,8 @@ export class AppMenu {
         if (info) {
             this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             const pinned = this.catalog.favorites.isFavorite(id);
-            this.menu.addAction(pinned ? _('Unpin from dock') : _('Pin to dock'), () => {
-                if (pinned)
-                    this.catalog.favorites.removeFavorite(id);
-                else
-                    this.catalog.favorites.addFavorite(id);
-            });
+            this.menu.addAction(pinned ? _('Unpin from dock') : _('Pin to dock'),
+                () => this.catalog.togglePinned(id));
             if (pinned) {
                 const index = this.catalog.pinned.findIndex(entry => entry.id === id);
                 const rtl = this.menu.actor.get_text_direction() === Clutter.TextDirection.RTL;

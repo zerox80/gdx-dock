@@ -1,7 +1,6 @@
 # GDX Dock
 
-<img width="1920" height="1200" alt="Bildschirmfoto vom 2026-09-08 22-26-02" src="https://github.com/user-attachments/assets/8dbe4220-2e01-4cbb-9a85-8a83920f4210" />
-
+<img width="1920" height="1200" alt="GDX Dock at the bottom of a GNOME desktop" src="https://github.com/user-attachments/assets/8dbe4220-2e01-4cbb-9a85-8a83920f4210" />
 
 **GDX** stands for **GNOME Desktop eXtension**.
 
@@ -75,7 +74,7 @@ Shell tests use a separate session bus and temporary XDG data, configuration, ca
 
 | Directory | Purpose |
 | --- | --- |
-| `core/` | Lifecycle, cleanup, scheduling, shortcuts, text sizing and translation helpers |
+| `core/` | Lifecycle, cleanup, scheduling, shortcuts, text sizing, accent, display scale and translation helpers |
 | `dock/` | Bottom bar, app buttons, menus, tooltips, workspaces and geometry |
 | `search/` | Launcher, filters and keyboard navigation |
 | `services/` | App catalog, search, favorites and window operations |

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GDX Dock 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zerox80/gdx-dock/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:53+0100\n"
 "PO-Revision-Date: 2026-09-08 00:00+0000\n"
 "Last-Translator: GDX Dock contributors\n"
 "Language-Team: pl\n"
@@ -14,36 +14,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: dock/appButton.js:129
+#. Translators: Accessible name of an app in the dock: its name and number of open windows.
+#: dock/appButton.js:130
 #, javascript-format
 msgid "%s — windows: %d"
 msgstr "%s — okna: %d"
 
-#: dock/appMenu.js:34
+#: dock/appMenu.js:37
 msgid "Open"
 msgstr "Otwórz"
 
-#: dock/appMenu.js:36
+#: dock/appMenu.js:39
 msgid "New window"
 msgstr "Nowe okno"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Unpin from dock"
 msgstr "Odepnij od doku"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Pin to dock"
 msgstr "Przypnij do doku"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move right"
 msgstr "Przesuń w prawo"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move left"
 msgstr "Przesuń w lewo"
 
-#: dock/appMenu.js:64
+#: dock/appMenu.js:63
 msgid "Close all windows"
 msgstr "Zamknij wszystkie okna"
 
@@ -56,219 +57,220 @@ msgstr "Twoje aplikacje · przypnij je z wyszukiwarki"
 msgid "Workspace %d"
 msgstr "Obszar roboczy %d"
 
-#: search/launcher.js:30
+#: search/launcher.js:34
 msgid "Search apps"
 msgstr "Szukaj aplikacji"
 
-#: search/launcher.js:36
+#: search/launcher.js:40
 msgid "Apps"
 msgstr "Aplikacje"
 
-#: search/launcher.js:63
+#: search/launcher.js:67
 msgid "A great start."
 msgstr "Dobry początek."
 
-#: search/launcher.js:64
+#: search/launcher.js:68
 msgid "Your apps. One place."
 msgstr "Twoje aplikacje. Jedno miejsce."
 
-#: search/launcher.js:67
+#: search/launcher.js:71
 msgid "GDX Dock settings"
 msgstr "Ustawienia GDX Dock"
 
-#: search/launcher.js:77
+#: search/launcher.js:81
 msgid "Search for an app…"
 msgstr "Wyszukaj aplikację…"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "All apps"
 msgstr "Wszystkie aplikacje"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "Pinned"
 msgstr "Przypięte"
 
-#: search/launcher.js:84 search/launcher.js:214
+#: search/launcher.js:88 search/launcher.js:222
 msgid "Running"
 msgstr "Uruchomione"
 
-#: search/launcher.js:105
+#: search/launcher.js:109
 msgid "Up/Down: Select; Enter: Open"
 msgstr "Góra/Dół: wybierz; Enter: otwórz"
 
-#: search/launcher.js:106
-msgid "Super · App menu"
-msgstr "Super · Menu aplikacji"
+#: search/launcher.js:110
+msgid "Super · App search"
+msgstr "Super · Wyszukiwanie aplikacji"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Results: %d"
 msgstr "Wyniki: %d"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Apps: %d"
 msgstr "Aplikacje: %d"
 
-#: search/launcher.js:214
+#: search/launcher.js:222
 msgid "Application"
 msgstr "Aplikacja"
 
-#: search/launcher.js:224
+#. Translators: Accessible name of the star in a search result, such as "Files: Pin to dock".
+#: search/launcher.js:233
 #, javascript-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "No matching apps."
 msgstr "Brak pasujących aplikacji."
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "Nothing here yet."
 msgstr "Jeszcze nic tu nie ma."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Try another name or search term."
 msgstr "Spróbuj innej nazwy lub frazy."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Use the star to pin apps to your dock."
 msgstr "Użyj gwiazdki, aby przypiąć aplikacje do doku."
 
-#: search/launcher.js:249
+#: search/launcher.js:256
 msgid "Search to find more apps."
 msgstr "Wyszukaj więcej aplikacji."
 
-#: preferences/page.js:9
+#: preferences/page.js:32
 msgid "Appearance"
 msgstr "Wygląd"
 
-#: preferences/page.js:10
+#: preferences/page.js:33
 msgid "Changes apply immediately."
 msgstr "Zmiany są stosowane natychmiast."
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Icon size"
 msgstr "Rozmiar ikon"
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Small to large"
 msgstr "Od małych do dużych"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Text size"
 msgstr "Rozmiar tekstu"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Percent of the default size"
 msgstr "Procent domyślnego rozmiaru"
 
-#: preferences/page.js:19
+#: preferences/page.js:36
 msgid "System icon size"
 msgstr "Rozmiar ikon systemowych"
 
-#: preferences/page.js:20
+#: preferences/page.js:37
 msgid "Wi-Fi, sound, battery and other status icons"
 msgstr "Wi-Fi, dźwięk, bateria i inne ikony stanu"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Opacity"
 msgstr "Nieprzezroczystość"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Percent"
 msgstr "Procent"
 
-#: preferences/page.js:29
-msgid "Accent color"
-msgstr "Kolor akcentu"
-
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Mint"
 msgstr "Miętowy"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Lilac"
 msgstr "Liliowy"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Blue"
 msgstr "Niebieski"
 
-#: preferences/page.js:43
+#: preferences/page.js:40
+msgid "Accent color"
+msgstr "Kolor akcentu"
+
+#: preferences/page.js:51
 msgid "Behavior"
 msgstr "Zachowanie"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Show workspaces"
 msgstr "Pokaż obszary robocze"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Switch workspaces beside the launcher"
 msgstr "Przełączaj obszary robocze obok programu uruchamiającego"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Always visible"
 msgstr "Zawsze widoczny"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Show the dock over fullscreen windows"
 msgstr "Pokazuj dok nad oknami pełnoekranowymi"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "Click to minimize"
 msgstr "Kliknij, aby zminimalizować"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "When a single window is already focused"
 msgstr "Gdy pojedyncze okno jest już aktywne"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Animations"
 msgstr "Animacje"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Raise app icons on hover"
 msgstr "Unoś ikony po najechaniu kursorem"
 
-#: preferences/page.js:55
+#: preferences/page.js:63
 msgid "Keyboard and mouse"
 msgstr "Klawiatura i mysz"
 
-#: preferences/page.js:56
+#: preferences/page.js:64
 msgid ""
 "Right-click: app menu. Middle-click: new window. Scroll: switch windows."
 msgstr ""
 "Prawy przycisk: menu aplikacji. Środkowy: nowe okno. Przewijanie: "
 "przełączanie okien."
 
-#: preferences/page.js:57
-msgid "Super key: app menu"
-msgstr "Klawisz Super: menu aplikacji"
+#: preferences/page.js:65
+msgid "Super key: app search"
+msgstr "Klawisz Super: wyszukiwanie aplikacji"
 
-#: preferences/page.js:58
+#: preferences/page.js:66
 msgid ""
 "Press Super to toggle search. Super + W opens the GNOME overview by default."
 msgstr ""
 "Super otwiera lub zamyka wyszukiwanie. Super + W domyślnie otwiera podgląd "
 "GNOME."
 
-#: preferences/page.js:60
+#: preferences/page.js:68
 msgid "Additional search shortcut"
 msgstr "Dodatkowy skrót wyszukiwania"
 
-#: preferences/page.js:61
+#: preferences/page.js:69
 msgid "Overview shortcut"
 msgstr "Skrót podglądu"
 
-#: preferences/page.js:77
-msgid "Custom shortcuts"
-msgstr "Własne skróty"
-
-#: preferences/page.js:78
+#: preferences/page.js:93
 msgid ""
 "Example: &lt;Super&gt;w. Leave blank to disable the shortcut. Super alone "
-"always opens the app menu."
+"always opens app search."
 msgstr ""
 "Przykład: &lt;Super&gt;w. Pozostaw puste, aby wyłączyć skrót. Sam Super "
-"zawsze otwiera menu aplikacji."
+"zawsze otwiera wyszukiwanie aplikacji."
+
+#: preferences/page.js:94
+msgid "Custom shortcuts"
+msgstr "Własne skróty"

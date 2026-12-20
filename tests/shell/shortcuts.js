@@ -48,15 +48,15 @@ export async function checkShortcuts(launcher, input, assert) {
     assert(Main.overview.visible && !launcher.button.menu.isOpen, 'Super+W opens GNOME overview');
     await input.chord(Clutter.KEY_Super_L);
     await Scripting.sleep(200);
-    assert(launcher.button.menu.isOpen && !Main.overview.visible, 'Super switches from overview to app menu');
+    assert(launcher.button.menu.isOpen && !Main.overview.visible, 'Super switches from overview to app search');
     assert(global.stage.get_key_focus() === launcher.entry.clutter_text,
         'switching from overview focuses app search');
     await input.chord(Clutter.KEY_Super_L, Clutter.KEY_w);
-    assert(Main.overview.visible && !launcher.button.menu.isOpen, 'Super+W switches from app menu to overview');
+    assert(Main.overview.visible && !launcher.button.menu.isOpen, 'Super+W switches from app search to overview');
     await input.chord(Clutter.KEY_Super_L, Clutter.KEY_w);
     assert(!Main.overview.visible, 'Super+W closes overview again');
     await input.chord(Clutter.KEY_Super_L);
     await input.chord(Clutter.KEY_Escape);
-    assert(!launcher.button.menu.isOpen, 'Escape closes app menu');
+    assert(!launcher.button.menu.isOpen, 'Escape closes app search');
     assert(!Main.layoutManager.overviewGroup.visible, 'returning from overview fully hides its actors');
 }

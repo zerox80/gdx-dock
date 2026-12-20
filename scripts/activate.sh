@@ -75,7 +75,7 @@ for ((attempt = 0; attempt < 40; attempt++)); do
     case "$state" in
         ACTIVE)
             trap - ERR
-            printf '%s\n' 'GDX Dock is active. App menu: Super. GNOME overview: Super + W.'
+            printf '%s\n' 'GDX Dock is active. App search: Super. GNOME overview: Super + W.'
             exit 0
             ;;
         ERROR|OUT_OF_DATE) break ;;

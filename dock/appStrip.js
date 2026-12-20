@@ -56,17 +56,17 @@ export class AppStrip {
                 this._buttons.delete(id);
             }
         }
-        this._separator?.destroy();
-        this._separator = null;
+        this.separator?.destroy();
+        this.separator = null;
         this._empty?.destroy();
         this._empty = null;
         let index = 0;
         const pinnedCount = this.catalog.pinned.length;
         for (const [entryIndex, entry] of entries.entries()) {
             if (entryIndex === pinnedCount && pinnedCount > 0) {
-                this._separator = new St.Widget({style_class: 'gdx-separator',
+                this.separator = new St.Widget({style_class: 'gdx-separator',
                     y_align: Clutter.ActorAlign.CENTER});
-                this.box.insert_child_at_index(this._separator, index++);
+                this.box.insert_child_at_index(this.separator, index++);
             }
             let button = this._buttons.get(entry.id);
             if (!button) {
@@ -102,7 +102,7 @@ export class AppStrip {
     }
 
     destroy() {
-        this._destroying = true;
+        this.destroying = true;
         for (const button of this._buttons.values())
             button.destroy();
         this._buttons.clear();

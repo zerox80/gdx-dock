@@ -9,8 +9,12 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as ShellEntry from 'resource:///org/gnome/shell/ui/shellEntry.js';
 import {Disposables} from '../core/disposables.js';
+import {scaleFactor} from '../core/scale.js';
 import {Scheduler} from '../core/scheduler.js';
 import {activateApp} from '../services/windows.js';
+
+// Longer lists are slow to build; searching narrows them down instead.
+const MAX_RESULTS = 80;
 
 class LauncherMenu extends PopupMenu.PopupMenu {
     open(...args) {
@@ -103,7 +107,7 @@ export class Launcher {
 
         const footer = new St.BoxLayout({style_class: 'gdx-search-footer'});
         footer.add_child(new St.Label({text: _('Up/Down: Select; Enter: Open'), x_expand: true}));
-        footer.add_child(new St.Label({text: _('Super · App menu')}));
+        footer.add_child(new St.Label({text: _('Super · App search')}));
         this.content.add_child(footer);
         this._scope.connect(this.entry.clutter_text, 'text-changed', () =>
             this._scheduler.schedule('search', 70, () => this.render()));
@@ -126,9 +130,10 @@ export class Launcher {
             this.fitToMonitor();
             this.entry.grab_key_focus();
         });
-        this._scope.connect(settings, 'changed', () => {
-            this._scheduler.schedule('fit', 0, () => this.fitToMonitor());
-        });
+        for (const key of ['icon-size', 'text-scale']) {
+            this._scope.connect(settings, `changed::${key}`, () =>
+                this._scheduler.schedule('fit', 0, () => this.fitToMonitor()));
+        }
         this._scope.add(catalog.subscribe(() => {
             if (this.button.menu.isOpen)
                 this.render();
@@ -147,7 +152,7 @@ export class Launcher {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor)
             return;
-        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const scale = scaleFactor();
         const textScale = this.settings.get_int('text-scale') / 100;
         const width = Math.round(Math.max(220, Math.min(440 * textScale, monitor.width / scale - 40)));
         this.content.set_style(`width: ${width}px;`);
@@ -163,9 +168,9 @@ export class Launcher {
     }
 
     toggle() {
-        if (this.button.menu.isOpen || this._openAfterOverview)
+        if (this.button.menu.isOpen || this._openAfterOverview) {
             this.close();
-        else if (Main.overview.visible) {
+        } else if (Main.overview.visible) {
             this._openAfterOverview = true;
             Main.overview.hide();
         } else {
@@ -179,8 +184,9 @@ export class Launcher {
     }
 
     render() {
-        this._renderedQuery = this.entry.get_text();
-        const query = this.entry.get_text().trim();
+        const text = this.entry.get_text();
+        this._renderedQuery = text;
+        const query = text.trim();
         const pinned = new Set(this.catalog.pinned.map(entry => entry.id));
         const running = new Set(this.catalog.system.get_running().map(app => app.get_id()));
         let entries = this.catalog.search(query);
@@ -196,11 +202,12 @@ export class Launcher {
             else
                 button.remove_style_pseudo_class('checked');
         }
-        this.resultLabel.text = query ? format(_('Results: %d'), entries.length) : format(_('Apps: %d'), entries.length);
+        this.resultLabel.text = format(query ? _('Results: %d') : _('Apps: %d'), entries.length);
         this.results.destroy_all_children();
         this._rows = [];
-        this._shown = entries.slice(0, 80);
+        this._shown = entries.slice(0, MAX_RESULTS);
         for (const [index, entry] of this._shown.entries()) {
+            const isPinned = pinned.has(entry.id);
             const row = new St.BoxLayout({style_class: 'gdx-result-row', x_expand: true});
             const button = new St.Button({style_class: 'gdx-result', can_focus: true,
                 x_expand: true, accessible_name: entry.name});
@@ -211,7 +218,8 @@ export class Launcher {
             const name = new St.Label({text: entry.name, style_class: 'gdx-result-name', x_expand: true});
             name.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             labels.add_child(name);
-            const description = new St.Label({text: entry.description || (running.has(entry.id) ? _('Running') : _('Application')),
+            const description = new St.Label({
+                text: entry.description || (running.has(entry.id) ? _('Running') : _('Application')),
                 style_class: 'gdx-result-description', x_expand: true});
             description.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             labels.add_child(description);
@@ -220,17 +228,15 @@ export class Launcher {
             button.connect('clicked', () => this.launch(entry));
             button.connect('key-focus-in', () => this.select(index, false));
             row.add_child(button);
-            const pin = new St.Button({style_class: 'gdx-pin', can_focus: true,
-                accessible_name: format(_('%s: %s'), entry.name, pinned.has(entry.id) ? _('Unpin from dock') : _('Pin to dock')),
-                child: new St.Icon({icon_name: pinned.has(entry.id) ? 'starred-symbolic' : 'non-starred-symbolic', icon_size: 16})});
-            if (pinned.has(entry.id))
+            const action = isPinned ? _('Unpin from dock') : _('Pin to dock');
+            // Translators: Accessible name of the star in a search result, such as "Files: Pin to dock".
+            const pinLabel = format(_('%s: %s'), entry.name, action);
+            const pin = new St.Button({style_class: 'gdx-pin', can_focus: true, accessible_name: pinLabel,
+                child: new St.Icon({icon_name: isPinned ? 'starred-symbolic' : 'non-starred-symbolic',
+                    icon_size: 16})});
+            if (isPinned)
                 pin.add_style_pseudo_class('checked');
-            pin.connect('clicked', () => {
-                if (this.catalog.favorites.isFavorite(entry.id))
-                    this.catalog.favorites.removeFavorite(entry.id);
-                else
-                    this.catalog.favorites.addFavorite(entry.id);
-            });
+            pin.connect('clicked', () => this.catalog.togglePinned(entry.id));
             row.add_child(pin);
             this.results.add_child(row);
             this._rows.push(row);
@@ -241,11 +247,12 @@ export class Launcher {
             empty.add_child(new St.Icon({icon_name: 'system-search-symbolic', icon_size: 32}));
             empty.add_child(new St.Label({text: query ? _('No matching apps.') : _('Nothing here yet.'),
                 x_align: Clutter.ActorAlign.CENTER}));
-            empty.add_child(new St.Label({text: query ? _('Try another name or search term.') : _('Use the star to pin apps to your dock.'),
+            empty.add_child(new St.Label({
+                text: query ? _('Try another name or search term.') : _('Use the star to pin apps to your dock.'),
                 style_class: 'gdx-subtitle', x_align: Clutter.ActorAlign.CENTER}));
             this.results.add_child(empty);
         }
-        if (entries.length > 80)
+        if (entries.length > MAX_RESULTS)
             this.results.add_child(new St.Label({text: _('Search to find more apps.'), style_class: 'gdx-subtitle'}));
         this.scroll.vadjustment.value = 0;
         this.select(0, false);
@@ -274,9 +281,8 @@ export class Launcher {
     activateSelected() {
         // Enter must always use the current query, even before the debounce fires.
         this._scheduler.cancel('search');
-        if (this._renderedQuery !== this.entry.get_text()) {
+        if (this._renderedQuery !== this.entry.get_text())
             this.render();
-        }
         const entry = this._shown[this._selected];
         if (entry)
             this.launch(entry);

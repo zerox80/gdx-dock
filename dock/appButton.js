@@ -36,7 +36,7 @@ export class AppButton {
         stack.add_child(this.count);
         this.actor.set_child(stack);
         this.actor._delegate = this;
-        this.menu = this._scope.own(new AppMenu(this.actor, entry, catalog));
+        this.menu = this._scope.own(new AppMenu(this.actor, entry, catalog, settings));
         this._draggable = DND.makeDraggable(this.actor, {
             timeoutThreshold: 200, dragActorOpacity: 225,
         });
@@ -126,7 +126,9 @@ export class AppButton {
             this.actor.add_style_class_name('focused');
         else
             this.actor.remove_style_class_name('focused');
-        this.actor.accessible_name = windows.length ? format(_('%s — windows: %d'), this.entry.name, windows.length) : this.entry.name;
+        // Translators: Accessible name of an app in the dock: its name and number of open windows.
+        const label = format(_('%s — windows: %d'), this.entry.name, windows.length);
+        this.actor.accessible_name = windows.length ? label : this.entry.name;
     }
 
     destroy() {

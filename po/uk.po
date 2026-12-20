@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GDX Dock 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zerox80/gdx-dock/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:53+0100\n"
 "PO-Revision-Date: 2026-09-08 00:00+0000\n"
 "Last-Translator: GDX Dock contributors\n"
 "Language-Team: uk\n"
@@ -14,36 +14,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: dock/appButton.js:129
+#. Translators: Accessible name of an app in the dock: its name and number of open windows.
+#: dock/appButton.js:130
 #, javascript-format
 msgid "%s — windows: %d"
 msgstr "%s — вікна: %d"
 
-#: dock/appMenu.js:34
+#: dock/appMenu.js:37
 msgid "Open"
 msgstr "Відкрити"
 
-#: dock/appMenu.js:36
+#: dock/appMenu.js:39
 msgid "New window"
 msgstr "Нове вікно"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Unpin from dock"
 msgstr "Відкріпити від дока"
 
-#: dock/appMenu.js:45 search/launcher.js:224
+#: dock/appMenu.js:48 search/launcher.js:231
 msgid "Pin to dock"
 msgstr "Закріпити в доці"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move right"
 msgstr "Перемістити праворуч"
 
-#: dock/appMenu.js:55 dock/appMenu.js:58
+#: dock/appMenu.js:54 dock/appMenu.js:57
 msgid "Move left"
 msgstr "Перемістити ліворуч"
 
-#: dock/appMenu.js:64
+#: dock/appMenu.js:63
 msgid "Close all windows"
 msgstr "Закрити всі вікна"
 
@@ -56,218 +57,219 @@ msgstr "Ваші програми · закріплюйте їх через по
 msgid "Workspace %d"
 msgstr "Робочий простір %d"
 
-#: search/launcher.js:30
+#: search/launcher.js:34
 msgid "Search apps"
 msgstr "Пошук програм"
 
-#: search/launcher.js:36
+#: search/launcher.js:40
 msgid "Apps"
 msgstr "Програми"
 
-#: search/launcher.js:63
+#: search/launcher.js:67
 msgid "A great start."
 msgstr "Чудовий початок."
 
-#: search/launcher.js:64
+#: search/launcher.js:68
 msgid "Your apps. One place."
 msgstr "Ваші програми. В одному місці."
 
-#: search/launcher.js:67
+#: search/launcher.js:71
 msgid "GDX Dock settings"
 msgstr "Налаштування GDX Dock"
 
-#: search/launcher.js:77
+#: search/launcher.js:81
 msgid "Search for an app…"
 msgstr "Знайти програму…"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "All apps"
 msgstr "Усі програми"
 
-#: search/launcher.js:84
+#: search/launcher.js:88
 msgid "Pinned"
 msgstr "Закріплені"
 
-#: search/launcher.js:84 search/launcher.js:214
+#: search/launcher.js:88 search/launcher.js:222
 msgid "Running"
 msgstr "Запущені"
 
-#: search/launcher.js:105
+#: search/launcher.js:109
 msgid "Up/Down: Select; Enter: Open"
 msgstr "Вгору/Вниз: вибір; Enter: відкрити"
 
-#: search/launcher.js:106
-msgid "Super · App menu"
-msgstr "Super · Меню програм"
+#: search/launcher.js:110
+msgid "Super · App search"
+msgstr "Super · Пошук програм"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Results: %d"
 msgstr "Результати: %d"
 
-#: search/launcher.js:199
+#: search/launcher.js:205
 #, javascript-format
 msgid "Apps: %d"
 msgstr "Програми: %d"
 
-#: search/launcher.js:214
+#: search/launcher.js:222
 msgid "Application"
 msgstr "Програма"
 
-#: search/launcher.js:224
+#. Translators: Accessible name of the star in a search result, such as "Files: Pin to dock".
+#: search/launcher.js:233
 #, javascript-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "No matching apps."
 msgstr "Відповідних програм немає."
 
-#: search/launcher.js:242
+#: search/launcher.js:248
 msgid "Nothing here yet."
 msgstr "Тут поки нічого немає."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Try another name or search term."
 msgstr "Спробуйте іншу назву або пошуковий запит."
 
-#: search/launcher.js:244
+#: search/launcher.js:251
 msgid "Use the star to pin apps to your dock."
 msgstr "Використовуйте зірочку, щоб закріпити програми в доці."
 
-#: search/launcher.js:249
+#: search/launcher.js:256
 msgid "Search to find more apps."
 msgstr "Скористайтеся пошуком, щоб знайти інші програми."
 
-#: preferences/page.js:9
+#: preferences/page.js:32
 msgid "Appearance"
 msgstr "Вигляд"
 
-#: preferences/page.js:10
+#: preferences/page.js:33
 msgid "Changes apply immediately."
 msgstr "Зміни застосовуються відразу."
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Icon size"
 msgstr "Розмір піктограм"
 
-#: preferences/page.js:11
+#: preferences/page.js:34
 msgid "Small to large"
 msgstr "Від малих до великих"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Text size"
 msgstr "Розмір тексту"
 
-#: preferences/page.js:15
+#: preferences/page.js:35
 msgid "Percent of the default size"
 msgstr "Відсоток від типового розміру"
 
-#: preferences/page.js:19
+#: preferences/page.js:36
 msgid "System icon size"
 msgstr "Розмір системних піктограм"
 
-#: preferences/page.js:20
+#: preferences/page.js:37
 msgid "Wi-Fi, sound, battery and other status icons"
 msgstr "Wi-Fi, звук, батарея та інші піктограми стану"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Opacity"
 msgstr "Непрозорість"
 
-#: preferences/page.js:24
+#: preferences/page.js:38
 msgid "Percent"
 msgstr "Відсотки"
 
-#: preferences/page.js:29
-msgid "Accent color"
-msgstr "Акцентний колір"
-
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Mint"
 msgstr "М’ятний"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Lilac"
 msgstr "Бузковий"
 
-#: preferences/page.js:30
+#: preferences/page.js:39
 msgid "Blue"
 msgstr "Синій"
 
-#: preferences/page.js:43
+#: preferences/page.js:40
+msgid "Accent color"
+msgstr "Акцентний колір"
+
+#: preferences/page.js:51
 msgid "Behavior"
 msgstr "Поведінка"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Show workspaces"
 msgstr "Показувати робочі простори"
 
-#: preferences/page.js:45
+#: preferences/page.js:53
 msgid "Switch workspaces beside the launcher"
 msgstr "Перемикайте робочі простори поруч із меню програм"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Always visible"
 msgstr "Завжди видимий"
 
-#: preferences/page.js:46
+#: preferences/page.js:54
 msgid "Show the dock over fullscreen windows"
 msgstr "Показувати док поверх повноекранних вікон"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "Click to minimize"
 msgstr "Натискання для згортання"
 
-#: preferences/page.js:47
+#: preferences/page.js:55
 msgid "When a single window is already focused"
 msgstr "Коли єдине вікно вже у фокусі"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Animations"
 msgstr "Анімації"
 
-#: preferences/page.js:48
+#: preferences/page.js:56
 msgid "Raise app icons on hover"
 msgstr "Піднімати піктограми при наведенні"
 
-#: preferences/page.js:55
+#: preferences/page.js:63
 msgid "Keyboard and mouse"
 msgstr "Клавіатура та миша"
 
-#: preferences/page.js:56
+#: preferences/page.js:64
 msgid ""
 "Right-click: app menu. Middle-click: new window. Scroll: switch windows."
 msgstr ""
 "Права кнопка: меню програми. Середня: нове вікно. Прокручування: перемикання "
 "вікон."
 
-#: preferences/page.js:57
-msgid "Super key: app menu"
-msgstr "Клавіша Super: меню програм"
+#: preferences/page.js:65
+msgid "Super key: app search"
+msgstr "Клавіша Super: пошук програм"
 
-#: preferences/page.js:58
+#: preferences/page.js:66
 msgid ""
 "Press Super to toggle search. Super + W opens the GNOME overview by default."
 msgstr ""
 "Super відкриває або закриває пошук. Super + W типово відкриває огляд GNOME."
 
-#: preferences/page.js:60
+#: preferences/page.js:68
 msgid "Additional search shortcut"
 msgstr "Додаткове скорочення для пошуку"
 
-#: preferences/page.js:61
+#: preferences/page.js:69
 msgid "Overview shortcut"
 msgstr "Скорочення для огляду"
 
-#: preferences/page.js:77
-msgid "Custom shortcuts"
-msgstr "Власні клавіатурні скорочення"
-
-#: preferences/page.js:78
+#: preferences/page.js:93
 msgid ""
 "Example: &lt;Super&gt;w. Leave blank to disable the shortcut. Super alone "
-"always opens the app menu."
+"always opens app search."
 msgstr ""
 "Приклад: &lt;Super&gt;w. Залиште порожнім, щоб вимкнути скорочення. Одна "
-"клавіша Super завжди відкриває меню програм."
+"клавіша Super завжди відкриває пошук програм."
+
+#: preferences/page.js:94
+msgid "Custom shortcuts"
+msgstr "Власні клавіатурні скорочення"

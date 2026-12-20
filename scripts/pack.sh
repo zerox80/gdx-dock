@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: MIT
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/sources.sh
+extra_sources=()
+for source in "${source_dirs[@]}" LICENSE; do
+    extra_sources+=("--extra-source=$source")
+done
 mkdir -p dist
-gnome-extensions pack --force --out-dir=dist \
-    --extra-source=core --extra-source=dock --extra-source=search \
-    --extra-source=services --extra-source=system --extra-source=preferences \
-    --extra-source=LICENSE --podir=po
+gnome-extensions pack --force --out-dir=dist "${extra_sources[@]}" --podir=po

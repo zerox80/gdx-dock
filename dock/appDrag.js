@@ -4,6 +4,8 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {setAccent} from '../core/accent.js';
+import {scaleFactor} from '../core/scale.js';
 import {Scheduler} from '../core/scheduler.js';
 
 export class AppDrag {
@@ -46,7 +48,7 @@ export class AppDrag {
         DND.removeDragMonitor(this._monitor);
         this._monitor = null;
         this.source = null;
-        if (!this.strip._destroying)
+        if (!this.strip.destroying)
             this._scheduler.schedule('render', 0, () => this.strip.render());
     }
 
@@ -61,11 +63,11 @@ export class AppDrag {
         }
 
         const rtl = box.get_text_direction() === Clutter.TextDirection.RTL;
-        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const scale = scaleFactor();
         const id = this.source.entry.id;
         const favorites = catalog.favorites;
         let pinned = favorites.isFavorite(id);
-        const separator = this.strip._separator;
+        const separator = this.strip.separator;
         if (!pinned && separator) {
             const [separatorX] = separator.get_transformed_position();
             const [separatorWidth] = separator.get_transformed_size();
@@ -100,7 +102,7 @@ export class AppDrag {
         const markerX = trailing !== null && leading !== null ? (trailing + leading) / 2
             : trailing !== null ? trailing + (rtl ? -2 : 2) * scale
                 : leading !== null ? leading + (rtl ? 2 : -2) * scale : x;
-        this._marker.style_class = `gdx-drop-marker gdx-${this.strip.settings.get_string('accent')}`;
+        setAccent(this._marker, this.strip.settings.get_string('accent'));
         this._marker.set_size(3 * scale, Math.max(12 * scale, height - 12 * scale));
         this._marker.set_position(Math.round(Math.max(left + 2 * scale,
             Math.min(markerX - 1.5 * scale, left + width - 5 * scale))), top + 6 * scale);

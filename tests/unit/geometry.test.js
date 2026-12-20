@@ -10,12 +10,20 @@ test('bar always touches the monitor bottom, including monitors with offsets', (
         {x: 2560, y: 0, width: 3840, height: 2160},
     ]) {
         for (const scale of [1, 1.25, 2]) {
-            const box = barGeometry(monitor, 40, scale);
-            assert.equal(box.y + box.height, monitor.y + monitor.height);
-            assert.equal(box.x, monitor.x);
-            assert.equal(box.width, monitor.width);
+            for (const contentHeight of [0, 120 * scale]) {
+                const box = barGeometry(monitor, 40, scale, contentHeight);
+                assert.equal(box.y + box.height, monitor.y + monitor.height);
+                assert.equal(box.x, monitor.x);
+                assert.equal(box.width, monitor.width);
+                assert.ok(box.height >= contentHeight + 8 * scale);
+            }
         }
     }
+});
+test('bar grows only when its content no longer fits', () => {
+    const monitor = {x: 0, y: 0, width: 1280, height: 720};
+    assert.equal(barGeometry(monitor, 40, 1, 40).height, 78);
+    assert.equal(barGeometry(monitor, 40, 1, 90).height, 98);
 });
 test('dock leaves room for system controls with many favorites', () => {
     assert.ok(stripWidth(1280, 210, 330, 2000) <= 1280 - 210 - 330 - 48);
