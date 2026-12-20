@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm install --no-audit --no-fund
+      # Warn mode: eslint.config.js reports every rule as a warning, so findings
+      # show up as annotations and the job stays green.
+      - run: npm run lint

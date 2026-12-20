@@ -21,7 +21,7 @@ A standalone **GNOME Shell 50 and 51** extension that brings your apps, workspac
 
 ## Requirements
 
-GNOME Shell **50 or 51** (GNOME 51 ships with Fedora 45 Workstation), GLib and `gnome-extensions`. Installation checks also require Node.js, Python 3 and GNU gettext (`xgettext`, `msgmerge`, `msgfmt`). There are no npm dependencies. Shell integration tests additionally require `gnome-shell-test-tool`; preferences tests require GJS, GTK4 and libadwaita.
+GNOME Shell **50 or 51** (GNOME 51 ships with Fedora 45 Workstation), GLib and `gnome-extensions`. Installation checks also require Node.js, Python 3 and GNU gettext (`xgettext`, `msgmerge`, `msgfmt`). The extension has no npm dependencies; ESLint is a development dependency for `npm run lint` only. Shell integration tests additionally require `gnome-shell-test-tool`; preferences tests require GJS, GTK4 and libadwaita.
 
 The extension uses GNOME Shell APIs and is not a standalone dock for other desktop environments. The launcher focus correction has passed the isolated Shell suite on GNOME 51.1. See [Validation](docs/VALIDATION.md) for tested environments and remaining limits.
 
@@ -69,6 +69,8 @@ npm run test:prefs
 npm run pack
 npm run test:shell
 ```
+
+`npm run lint` runs ESLint after `npm install`. Every rule reports a warning, so findings never fail the run; the Lint workflow shows them on pushes and pull requests.
 
 Shell tests use a separate session bus and temporary XDG data, configuration, cache and runtime directories. They do not modify the current desktop's settings. Build output goes to `dist/`; generated screenshots and logs go to `artifacts/`. Neither directory is committed. See [Validation](docs/VALIDATION.md).
 
