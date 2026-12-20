@@ -38,6 +38,11 @@ export class Tooltip {
 
     destroy() {
         this._scheduler.destroy();
+        // uiGroup does no layout of its own, so Clutter queues every relayout of
+        // this label on the stage. show() can queue it twice in one frame and
+        // removing the label drops only one entry, so the next frame would
+        // allocate the destroyed label. Reading the allocation runs them now.
+        this.actor.get_allocation_box();
         Main.layoutManager.removeChrome(this.actor);
         this.actor.destroy();
     }
