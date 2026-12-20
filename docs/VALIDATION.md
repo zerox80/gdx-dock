@@ -10,7 +10,7 @@ The text rendering correction was validated on GNOME Shell/Mutter **50.6** on Wa
 
 ## Functional checks
 
-- Twelve unit tests cover search normalization, accented characters, German sharp S, metadata search, ranking, empty queries, favorites deduplication, monitor geometry, scaling, bounded dock width reverse-order resource cleanup, reordered translation placeholders and non-Latin search text.
+- Twelve unit tests cover search normalization, accented characters, German sharp S, metadata search, ranking, empty queries, favorites deduplication, monitor geometry, scaling, bounded dock width, reverse-order resource cleanup, reordered translation placeholders, text and system icon sizing and non-Latin search text.
 - The isolated Shell suite covers loading, bottom-bar placement, native controls, reserved window space, launcher search, menu placement, calendar, quick settings, notifications, maximized windows, fullscreen behavior, scrolling, resizing and repeated disable/enable cycles.
 - Virtual mouse and keyboard events exercise application launching, focus, context menus, minimizing, new windows, closing windows, shortcuts and restoration of GNOME's original Super-key behavior. Left-click checks cover cycling through two and three windows in stable order, cycling with click-to-minimize disabled, and restoring the most recently used window of a background app.
 - Drag tests use held mouse buttons and pointer motion to move pinned and running apps in both directions, check saved ordering, pin a running app by dropping it among favorites, cancel with Escape or an outside drop, and scroll at both edges of an overflowing dock. They also check that dragging does not launch or minimize a window, and disabling during a drag releases the modal grab.

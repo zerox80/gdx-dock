@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Run with GSETTINGS_BACKEND=memory; creates widgets without showing a window.
 import Gettext from 'gettext';
 import GLib from 'gi://GLib';
@@ -49,7 +50,7 @@ const shortcuts = widgets.filter(widget => widget instanceof Adw.EntryRow);
 const extra = shortcuts.find(row => row.title === _('Additional search shortcut'));
 const overview = shortcuts.find(row => row.title === _('Overview shortcut'));
 if (extra.text !== '' || overview.text !== '<Super>w')
-    throw new Error('Shortcut defaults do not match Windows-only launcher and Super+W overview');
+    throw new Error('Shortcut defaults do not match the Super-only launcher and Super+W overview');
 overview.text = '<Control><Super>space';
 overview.emit('apply');
 if (settings.get_strv('gdx-toggle-overview')[0] !== '<Control><Super>space')

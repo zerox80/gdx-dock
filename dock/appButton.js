@@ -14,7 +14,7 @@ export class AppButton {
         this._scope = new Disposables();
         this.actor = new St.Button({
             style_class: 'gdx-app', can_focus: true, track_hover: true,
-            style: `min-width: ${settings.get_int('icon-size')}px;`,
+            style: `min-width: ${this._iconSize}px;`,
             accessible_name: entry.name,
             button_mask: St.ButtonMask.ONE | St.ButtonMask.TWO | St.ButtonMask.THREE,
         });
@@ -22,7 +22,7 @@ export class AppButton {
             y_align: Clutter.ActorAlign.CENTER});
         const stack = new St.Widget({layout_manager: new Clutter.BinLayout()});
         stack.add_child(content);
-        this.icon = entry.app.create_icon_texture(settings.get_int('icon-size'));
+        this.icon = entry.app.create_icon_texture(this._iconSize);
         content.add_child(this.icon);
         this.indicators = new St.BoxLayout({style_class: 'gdx-indicators',
             x_align: Clutter.ActorAlign.CENTER});
@@ -64,10 +64,10 @@ export class AppButton {
             if (this._dragging || drag.source)
                 return;
             tooltip.hide();
-            if (button === 3)
+            if (button === Clutter.BUTTON_SECONDARY)
                 this.menu.open();
             else
-                activateApp(entry.app, {newWindow: button === 2,
+                activateApp(entry.app, {newWindow: button === Clutter.BUTTON_MIDDLE,
                     cycle: button === Clutter.BUTTON_PRIMARY,
                     minimize: settings.get_boolean('click-to-minimize')});
         });
