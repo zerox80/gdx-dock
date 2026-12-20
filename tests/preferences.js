@@ -55,6 +55,13 @@ overview.text = '<Control><Super>space';
 overview.emit('apply');
 if (settings.get_strv('gdx-toggle-overview')[0] !== '<Control><Super>space')
     throw new Error('Overview shortcut cannot be customized');
+settings.set_strv('open-launcher', ['<Super>a', '<Super>b']);
+if (extra.text !== '<Super>a <Super>b')
+    throw new Error('Shortcut rows do not follow settings changed elsewhere');
+extra.emit('apply');
+if (settings.get_strv('open-launcher').join() !== '<Super>a,<Super>b')
+    throw new Error('Applying a shortcut row dropped extra accelerators');
+settings.reset('open-launcher');
 extra.text = 'a';
 extra.emit('apply');
 if (settings.get_strv('open-launcher').length !== 0 || !extra.has_css_class('error'))

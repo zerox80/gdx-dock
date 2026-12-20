@@ -73,6 +73,13 @@ export class AppCatalog {
         return dockEntries(this.pinned, running);
     }
 
+    togglePinned(id) {
+        if (this.favorites.isFavorite(id))
+            this.favorites.removeFavorite(id);
+        else
+            this.favorites.addFavorite(id);
+    }
+
     moveRunningApp(id, position) {
         const ids = this.dock.filter(entry => !this.favorites.isFavorite(entry.id))
             .map(entry => entry.id);

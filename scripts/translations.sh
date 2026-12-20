@@ -2,14 +2,22 @@
 # SPDX-License-Identifier: MIT
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/sources.sh
+shopt -s nullglob
 case "${1:-update}" in
     update)
         mkdir -p po
+        version=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')
+        sources=()
+        for dir in "${source_dirs[@]}"; do
+            sources+=("$dir"/*.js)
+        done
         xgettext --language=JavaScript --from-code=UTF-8 --keyword=_ \
-            --package-name='GDX Dock' --package-version=1.3.0 \
+            --add-comments=Translators: \
+            --package-name='GDX Dock' --package-version="$version" \
             --copyright-holder='GDX Dock contributors' \
             --msgid-bugs-address='https://github.com/zerox80/gdx-dock/issues' \
-            --output=po/gdx-dock.pot core/*.js dock/*.js search/*.js preferences/*.js
+            --output=po/gdx-dock.pot "${sources[@]}"
         for catalog in po/*.po; do
             msgmerge --update --backup=none "$catalog" po/gdx-dock.pot
         done

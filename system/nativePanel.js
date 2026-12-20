@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {setAccent} from '../core/accent.js';
 import {Disposables} from '../core/disposables.js';
 
 // This is the only module that borrows GNOME's panel actors. Native Wi-Fi,
@@ -9,7 +10,7 @@ export class NativePanel {
     constructor(bar) {
         this.bar = bar;
         this._scope = new Disposables();
-        this._menus = new Map();
+        this._menus = new Set();
     }
 
     _borrow(actor, destination, index = -1) {
@@ -41,19 +42,20 @@ export class NativePanel {
 
         const right = panel._rightBox;
         this._borrow(right, this.bar.right);
-        const oldStyle = right.get_style();
         right.add_style_class_name('gdx-system gdx-surface');
         this._scope.add(() => {
             right.remove_style_class_name('gdx-system');
             right.remove_style_class_name('gdx-surface');
-            right.set_style(oldStyle);
         });
         const date = panel.statusArea.dateMenu?.container;
         if (date)
             this._borrow(date, right, 0);
         this._scope.connect(right, 'child-added', () => this._syncMenus());
+        this._scope.connect(this.bar.settings, 'changed::accent', () => {
+            for (const menu of this._menus)
+                setAccent(menu.actor, this.bar.settings.get_string('accent'));
+        });
         this._syncMenus();
-        this.bar.applyStyle();
 
         // Avoid a second dock inside the overview; the bottom bar remains usable.
         const dash = Main.overview.dash;
@@ -77,9 +79,10 @@ export class NativePanel {
             if (!pointer || this._menus.has(menu))
                 continue;
             const side = pointer._userArrowSide;
-            this._menus.set(menu, side);
+            this._menus.add(menu);
             pointer.updateArrowSide(St.Side.BOTTOM);
             menu.actor.add_style_class_name('gdx-popup');
+            setAccent(menu.actor, this.bar.settings.get_string('accent'));
             const id = menu.actor.connect('destroy', () => this._menus.delete(menu));
             this._scope.add(() => {
                 if (!this._menus.has(menu))
@@ -88,6 +91,7 @@ export class NativePanel {
                 menu.actor.disconnect(id);
                 pointer.updateArrowSide(side);
                 menu.actor.remove_style_class_name('gdx-popup');
+                setAccent(menu.actor, null);
             });
         }
     }

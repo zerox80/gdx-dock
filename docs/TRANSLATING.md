@@ -4,7 +4,7 @@ GDX Dock uses GNOME's standard Gettext integration. English is the source langua
 
 ## Included languages
 
-All 61 dock-owned interface messages currently have translations in these 15 catalogs:
+Every dock-owned interface message has a translation in these catalogs:
 
 | Language | Catalog |
 | --- | --- |

@@ -6,6 +6,7 @@ import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
+import {ExtensionState} from 'resource:///org/gnome/shell/misc/extensionUtils.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Scripting from 'resource:///org/gnome/shell/ui/scripting.js';
 import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
@@ -30,7 +31,8 @@ export async function run() {
     Main.overview.hide();
     await Scripting.sleep(400);
     const extension = Main.extensionManager.lookup('gdx-dock@zerox80.github.io');
-    assert(extension?.state === 1, `extension active (state=${extension?.state}; errors=${extension?.error})`);
+    assert(extension?.state === ExtensionState.ACTIVE,
+        `extension active (state=${extension?.state}; errors=${extension?.error})`);
     const state = extension.stateObj;
     const controller = state._controller;
     const bar = controller.bar;
@@ -87,7 +89,9 @@ export async function run() {
     assert(bar.launcher._rows.length > 0, 'launcher lists installed apps');
     const [, launcherY] = bar.launcher.button.menu.actor.get_transformed_position();
     await capture('launcher');
-    console.log(`[GDX Dock test] Launcher geometry: ${JSON.stringify({y: launcherY, height: bar.launcher.button.menu.actor.height, contentHeight: bar.launcher.content.height, scrollHeight: bar.launcher.scroll.height})}`);
+    console.log(`[GDX Dock test] Launcher geometry: ${JSON.stringify({y: launcherY,
+        height: bar.launcher.button.menu.actor.height, contentHeight: bar.launcher.content.height,
+        scrollHeight: bar.launcher.scroll.height})}`);
     assert(launcherY >= monitor.y, 'launcher fits within top screen edge');
     await input.click(bar.launcher._tabs.get('pinned'));
     assert(bar.launcher._filter === 'pinned', 'pointer click switches launcher filter');
@@ -147,7 +151,7 @@ export async function run() {
     await Scripting.waitTestWindows();
     await Scripting.sleep(300);
     const window = global.get_window_actors().map(actor => actor.meta_window)
-        .find(window => window.get_wm_class() === 'org.gnome.Shell.PerfHelper' || window.get_wm_class() === 'Gnome-shell-perf-helper');
+        .find(window => ['org.gnome.Shell.PerfHelper', 'Gnome-shell-perf-helper'].includes(window.get_wm_class()));
     if (window)
         Main.activateWindow(window);
     await Scripting.sleep(200);
@@ -183,7 +187,8 @@ export async function run() {
     assert(!window.minimized, 'second click restores application');
     assert(appButton.actor.has_style_class_name('focused'), 'focus highlight survives releasing the mouse');
     await input.click(fixtureButton.actor);
-    assert(fixtureApp.get_windows().includes(global.display.focus_window), 'dock click switches to background application');
+    assert(fixtureApp.get_windows().includes(global.display.focus_window),
+        'dock click switches to background application');
     assert(fixtureButton.actor.has_style_class_name('focused') && !appButton.actor.has_style_class_name('focused') &&
         appButton.runningBar.mapped, 'focus moves while both running bars remain visible');
     await input.click(fixtureButton.actor, Clutter.BUTTON_MIDDLE);
@@ -260,7 +265,8 @@ export async function run() {
     const extraWindow = fixtureApp.get_windows()[0];
     extraWindow.delete(global.get_current_time());
     await Scripting.sleep(200);
-    assert(!fixtureButton.count.visible && fixtureButton.runningBar.mapped, 'closing one of two windows hides count and keeps running bar');
+    assert(!fixtureButton.count.visible && fixtureButton.runningBar.mapped,
+        'closing one of two windows hides count and keeps running bar');
     await checkDragging(bar, input, fixtureApp, assert, capture);
     window.make_fullscreen();
     await Scripting.sleep(250);
@@ -321,7 +327,9 @@ export async function run() {
     controller.settings.set_int('text-scale', 150);
     controller.settings.set_int('system-icon-size', 32);
     await Scripting.sleep(350);
-    console.log(`[GDX Dock test] Sizing: ${JSON.stringify({before: defaultClockSize, after: clockLabel.get_theme_node().get_font().get_size(), icon: statusIcon.get_theme_node().get_length('icon-size')})}`);
+    console.log(`[GDX Dock test] Sizing: ${JSON.stringify({before: defaultClockSize,
+        after: clockLabel.get_theme_node().get_font().get_size(),
+        icon: statusIcon.get_theme_node().get_length('icon-size')})}`);
     assert(clockLabel.get_theme_node().get_font().get_size() >= defaultClockSize * 1.49,
         'text setting enlarges the native clock live');
     assert(statusIcon.get_theme_node().get_length('icon-size') === 32 * bar.scale,

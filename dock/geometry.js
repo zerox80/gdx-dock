@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-export function barGeometry(monitor, iconSize, scale = 1) {
-    const height = Math.round((iconSize + 38) * scale);
+export function barGeometry(monitor, iconSize, scale = 1, contentHeight = 0) {
+    // Enlarged text and system controls must remain inside the reserved bar.
+    const height = Math.max(Math.round((iconSize + 38) * scale), contentHeight + 8 * scale);
     return {x: monitor.x, y: monitor.y + monitor.height - height,
         width: monitor.width, height};
 }
