@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Run with GSETTINGS_BACKEND=memory; creates widgets without showing a window.
 import Gettext from 'gettext';
 import GLib from 'gi://GLib';

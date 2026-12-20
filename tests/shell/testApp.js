@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // A disposable app launched only inside the isolated test session.
 import Gtk from 'gi://Gtk?version=4.0';
 import Gio from 'gi://Gio';
