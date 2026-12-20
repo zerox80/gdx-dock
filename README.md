@@ -75,7 +75,7 @@ Shell tests use a separate session bus and temporary XDG data, configuration, ca
 
 | Directory | Purpose |
 | --- | --- |
-| `core/` | Lifecycle, cleanup, scheduling, shortcuts and translation helpers |
+| `core/` | Lifecycle, cleanup, scheduling, shortcuts, text sizing and translation helpers |
 | `dock/` | Bottom bar, app buttons, menus, tooltips, workspaces and geometry |
 | `search/` | Launcher, filters and keyboard navigation |
 | `services/` | App catalog, search, favorites and window operations |
