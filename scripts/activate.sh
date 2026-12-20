@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 set -euo pipefail
 uuid='gdx-dock@zerox80.github.io'
 extension_state() {

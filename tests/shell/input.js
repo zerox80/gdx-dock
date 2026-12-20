@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Virtual devices deliver actual Clutter pointer/key events to the test compositor.
 // They never interact with the user's desktop or emit widget signals directly.
 import Clutter from 'gi://Clutter';

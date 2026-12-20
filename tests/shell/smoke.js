@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Executed inside an isolated GNOME Shell test compositor.
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
