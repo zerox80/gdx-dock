@@ -2,7 +2,7 @@
 
 ## Runtime environment
 
-Earlier validation used GNOME Shell/Mutter **50.4** on Wayland. The launcher focus correction now passes the complete isolated Shell suite on **51.1** on Wayland, with **130 checks** in this run. GNOME 50 has not been rerun for this correction. Shell integration tests run on a virtual 1280 × 720 monitor, with a separate session bus and temporary XDG data, configuration, cache and runtime directories. Paths are resolved from the checkout at runtime; no developer-specific directory is required.
+Earlier validation used GNOME Shell/Mutter **50.4** on Wayland. The launcher focus correction now passes the complete isolated Shell suite on **51.1** on Wayland. GNOME 50 has not been rerun for this correction. Shell integration tests run on a virtual 1280 × 720 monitor, with a separate session bus and temporary XDG data, configuration, cache and runtime directories. Paths are resolved from the checkout at runtime; no developer-specific directory is required.
 
 Before the correction, GNOME 51.1 failed the first immediate-typing check after Super because search lost focus while the menu was opening. Regression checks now cover immediate typing, focus after the opening animation, opening by mouse, switching from the overview, and preserving navigation when an already open menu is opened again. Menu sizing also runs after opening so enlarged text stays within the monitor.
 
@@ -23,9 +23,9 @@ The complete Shell suite passes in English and Arabic, including real session-la
 
 Sizing checks verify 150% text, 32 px system icons, launcher bounds, exact default restoration and temporary stylesheet cleanup. Both English and Arabic Shell runs pass these checks. The test session uses its own runtime directory; the real document-portal mount remains intact.
 
-The drag suite passes as part of all 114 Shell checks in English, German and Arabic, including insertion positions and automatic scrolling in both text directions.
+The drag suite passes as part of the Shell suite in English, German and Arabic, including insertion positions and automatic scrolling in both text directions.
 
-All twelve unit tests pass. All 15 catalogs pass the GJS/GTK language matrix, including regional and missing-language fallback. The extension ZIP contains 15 compiled catalogs. The portability check finds no personal filesystem paths or emoji in publishable project files.
+All unit tests pass. All 15 catalogs pass the GJS/GTK language matrix, including regional and missing-language fallback. The extension ZIP contains 15 compiled catalogs. The portability check finds no personal filesystem paths or emoji in publishable project files.
 
 ## Reproduce
 
