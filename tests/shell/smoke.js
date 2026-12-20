@@ -20,6 +20,14 @@ function assert(condition, message) {
     console.log(`[GDX Dock test] PASS: ${message}`);
 }
 
+// A new app window shows up and takes the focus only after its first frame,
+// which can take well over a second, so poll instead of a fixed sleep.
+async function waitUntil(condition, timeout = 5000) {
+    const end = GLib.get_monotonic_time() + timeout * 1000;
+    while (!condition() && GLib.get_monotonic_time() < end)
+        await Scripting.sleep(50);
+}
+
 export async function run() {
     const path = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_parent().get_path();
     const runtime = Gio.File.new_for_path(GLib.get_user_runtime_dir());
@@ -100,9 +108,11 @@ export async function run() {
     bar.launcher.entry.set_text('GDX Test App');
     await Scripting.sleep(200);
     assert(bar.launcher._shown.length === 1, 'fixture app available in launcher');
-    await input.click(bar.launcher._rows[0].get_first_child());
-    await Scripting.sleep(1000);
     const fixtureApp = controller.catalog.system.lookup_app('org.example.GDXDockTest.desktop');
+    const focusedNewWindow = previous => fixtureApp.get_windows().includes(global.display.focus_window) &&
+        !previous.includes(global.display.focus_window);
+    await input.click(bar.launcher._rows[0].get_first_child());
+    await waitUntil(() => focusedNewWindow([]));
     assert(fixtureApp.get_windows().length > 0, 'pointer click launches a real application');
     if (!fixtureApp.get_windows().includes(global.display.focus_window)) {
         console.log(`[GDX Dock test] Launch focus: ${JSON.stringify({
@@ -191,8 +201,9 @@ export async function run() {
         'dock click switches to background application');
     assert(fixtureButton.actor.has_style_class_name('focused') && !appButton.actor.has_style_class_name('focused') &&
         appButton.runningBar.mapped, 'focus moves while both running bars remain visible');
+    const firstWindows = fixtureApp.get_windows();
     await input.click(fixtureButton.actor, Clutter.BUTTON_MIDDLE);
-    await Scripting.sleep(800);
+    await waitUntil(() => fixtureApp.get_windows().length === 2 && focusedNewWindow(firstWindows));
     assert(fixtureApp.get_windows().length === 2, 'middle click opens a second real application window');
     assert(fixtureButton.count.mapped && fixtureButton.count.text === '2', 'two windows show a visible number badge');
     await capture('running-apps');
@@ -221,8 +232,9 @@ export async function run() {
     await input.click(fixtureButton.actor);
     assert(global.display.focus_window === initialFocus,
         'left click on a background multi-window app restores its most recently used window');
+    const previousWindows = fixtureApp.get_windows();
     await input.click(fixtureButton.actor, Clutter.BUTTON_MIDDLE);
-    await Scripting.sleep(800);
+    await waitUntil(() => fixtureApp.get_windows().length === 3 && focusedNewWindow(previousWindows));
     const threeWindows = fixtureApp.get_windows()
         .sort((a, b) => a.get_stable_sequence() - b.get_stable_sequence());
     assert(threeWindows.length === 3, 'middle click still opens a third window');
