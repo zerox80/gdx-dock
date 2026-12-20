@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {ExtensionState} from 'resource:///org/gnome/shell/misc/extensionUtils.js';
 import {SizingTheme} from './sizingTheme.js';
 import {Disposables} from './disposables.js';
 import {Keybindings} from './keybindings.js';
@@ -16,10 +17,11 @@ export class Controller {
 
     enable() {
         // Two panel owners cannot safely reparent the same GNOME actors.
-        const conflicts = ['beauty-dock@local', 'dash-to-panel@jderose9.github.com', 'ubuntu-dock@ubuntu.com',
-            'dash-to-dock@micxgx.gmail.com'];
+        // Keep this list in step with scripts/activate.sh.
+        const conflicts = ['gdx-dock@local', 'beauty-dock@local', 'dash-to-panel@jderose9.github.com',
+            'dash-to-dock@micxgx.gmail.com', 'ubuntu-dock@ubuntu.com'];
         const active = conflicts.filter(uuid =>
-            Main.extensionManager.lookup(uuid)?.state === 1);
+            Main.extensionManager.lookup(uuid)?.state === ExtensionState.ACTIVE);
         if (active.length)
             throw new Error(`Disable the other dock extension first: ${active.join(', ')}`);
 
